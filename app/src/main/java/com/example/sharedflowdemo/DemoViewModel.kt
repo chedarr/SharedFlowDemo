@@ -20,6 +20,7 @@ class DemoViewModel: ViewModel() {
         viewModelScope.launch {
             for (i in 1..1000){
                 delay(2000) //пауза перед отправкой числа
+                println("Emitting $i")
                 _sharedFlow.emit(i)
             }
         }
